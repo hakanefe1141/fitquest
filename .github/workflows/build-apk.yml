@@ -34,19 +34,24 @@ jobs:
       - name: Generate native Android project
         run: npx expo prebuild --platform android --clean
 
+      - name: Remove Apple Watch dependency from Android build
+        run: |
+          sed -i '/react-native-watch-connectivity/d' android/settings.gradle
+          sed -i '/react-native-watch-connectivity/d' android/app/build.gradle || true
+
       - name: Build APK
         run: |
           cd android
           chmod +x ./gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --warning-mode none
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: FitQuest-APK
           path: android/app/build/outputs/apk/release/app-release-unsigned.apk
 
-      - name: Create Release
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
