@@ -1,24 +1,80 @@
 {
   "expo": {
-    "name": "fitquest",
+    "name": "FitQuest - Fitness RPG",
     "slug": "fitquest",
+    "scheme": "fitquest",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "description": "Fitness'ı oyuna dönüştür! FitQuest ile antrenmanlarını takip et, XP kazan, level atla ve seviyeni yükselt. AI destekli haftalık program, kalori takibi, vücut ölçümleri, Apple Health entegrasyonu ve daha fazlası.",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.hakanefe.fitquest",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "FitQuest antrenman verilerini, adım sayınızı ve sağlık bilgilerinizi Apple Health ile senkronize eder.",
+        "NSHealthUpdateUsageDescription": "FitQuest tamamlanan antrenmanları Apple Health'e kaydeder.",
+        "NSCameraUsageDescription": "Profil fotoğrafı eklemek için kameraya erişim gereklidir.",
+        "NSPhotoLibraryUsageDescription": "Profil fotoğrafı seçmek için galeri erişimi gereklidir.",
+        "NSMicrophoneUsageDescription": "Sesli komutlar için mikrofon erişimi gereklidir."
+      },
+      "entitlements": {
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.background-delivery": true
+      },
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "C617.1"
+            ]
+          }
+        ]
+      }
     },
     "android": {
+      "package": "com.hakanefe.fitquest",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0F0F1A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#6C63FF",
+          "sounds": []
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "54b680ae-a857-48aa-b854-e35360b0f41d"
+      }
+    },
+    "owner": "hakanefe1141"
   }
 }
